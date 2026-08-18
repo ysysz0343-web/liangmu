@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>梁木保卫战</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- 顶栏 -->
+    <header id="topbar">
+      <div class="brand">🛡️ 梁木保卫战</div>
+
+      <div class="stat money">
+        <span class="coin">🪙</span>
+        <span id="money">500</span>
+      </div>
+
+      <div class="stat">
+        <span>⚡</span>
+        <span id="compute">0</span>
+      </div>
+
+      <div class="stat">
+        <span>🧩</span>
+        <span id="shards">0</span>
+      </div>
+
+      <span id="bull-bear" class="bb"></span>
+
+      <div class="stat">
+        <span class="lbl">🌊 波次</span>
+        <span id="wave">0/18</span>
+      </div>
+
+      <div class="timeline">
+        <span class="tl-end">2024-01</span>
+        <div class="tl-track">
+          <div id="tl-fill"></div>
+          <div id="tl-marker" class="tl-marker"></div>
+        </div>
+        <span class="tl-end">2026-08</span>
+        <span id="tl-now" class="tl-now">待命</span>
+      </div>
+
+      <div class="controls">
+        <div class="speed-group">
+          <button class="speed" data-speed="slow">🐢 慢</button>
+          <button class="speed active" data-speed="mid">▶ 中</button>
+          <button class="speed" data-speed="fast">⚡ 快</button>
+        </div>
+        <button id="btn-market" class="icon-btn active" title="股市交易（买入/卖出/做空）">📈</button>
+        <button id="btn-distill" class="icon-btn" title="蒸馏合成（两个相邻单位合成）">🧬</button>
+        <button id="btn-tech" class="icon-btn" title="技术路线图（科技树）">🔬</button>
+        <button id="btn-pause" class="icon-btn" title="暂停 / 继续">⏸</button>
+        <button id="btn-shovel" class="icon-btn" title="拆除（回收 40%）">🔧</button>
+        <button id="btn-sound" class="icon-btn" title="音效开关">🔊</button>
+        <button id="btn-restart" class="icon-btn" title="重新开始">↺</button>
+      </div>
+    </header>
+
+    <!-- 战场 -->
+    <main id="stage">
+      <canvas id="game"></canvas>
+      <div id="hint" class="hint"></div>
+    </main>
+
+    <!-- 股市交易所 -->
+    <section id="market"></section>
+
+    <!-- 卡牌栏 -->
+    <footer id="deck"></footer>
+  </div>
+
+  <!-- Buff 三选一面板 -->
+  <div id="buff-panel"></div>
+
+  <!-- 科技树面板 -->
+  <div id="tech-panel"></div>
+
+  <!-- 提示气泡 -->
+  <div id="toast"></div>
+
+  <!-- 覆盖层（开始 / 暂停 / 胜利 / 失败） -->
+  <div id="overlay" class="show">
+    <div class="overlay-card">
+      <div class="oc-logo">🛡️ 梁木保卫战</div>
+      <div class="oc-sub">炒股赚经费 → 研发 DeepSeek 精锐 → 部署守住「梁木」，抵御竞品大军</div>
+      <div class="rules">
+        <div class="rule"><b>📈 炒股</b>：买入/卖出/做空赚经费；击杀敌人利好「DS集团」，梁木掉血则市场恐慌，牛市熊市影响全局</div>
+        <div class="rule"><b>⚡ 算力 + 🧩 碎片</b>：建「数据中心」产算力部署高级兵种；击杀开源模型掉碎片，攒够可策反</div>
+        <div class="rule"><b>🧬 蒸馏 + 🔗 推理链</b>：点「🧬」把相邻单位合成精调版；同行相邻部署成链，伤害暴涨（断链会幻觉）</div>
+        <div class="rule"><b>🎯 竞品各有绝活</b>：OpenAI护盾/Claude挑弱/Gemini分裂/Grok加速/GLM掉碎片/MiniMax召唤/Kimi回血</div>
+        <div class="rule"><b>🏆 通关后</b>：进入无尽模式（指数膨胀），赚里程碑点，在「🔬 科技树」永久解锁加成</div>
+      </div>
+      <button id="btn-start">🚀 开始战斗</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
